@@ -1,0 +1,1 @@
+export { default as Emulator } from "./Emulator.svelte";
