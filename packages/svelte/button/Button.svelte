@@ -98,7 +98,7 @@
                 <Icon
                     src={icon}
                     size={
-                        small ? "1em" : large ? "1.5em" : "1.2em"
+                        small ? ".5em" : large ? "1.2em" : "1em"
                     }
                 />
             {/if}
