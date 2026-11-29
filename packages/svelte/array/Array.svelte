@@ -64,7 +64,7 @@
                 class:comfy={itemProps.comfy}
                 {...itemProps}
             >
-                {@render item()}
+                {@render item?.()}
             </div>
         {/each}
         <div 
