@@ -31,8 +31,8 @@
 
 
 <div class=container>
-    {#if label || icon}
-        <div class=label-container>
+    <div class=label-container>
+        {#if label || icon}
             <div class=label-left>
                 {#if icon}
                     <Icon
@@ -47,9 +47,10 @@
                     />
                 {/if}
             </div>
-            {@render children?.()}
-        </div>
-    {/if}
+            {/if}
+        {@render children?.()}
+    </div>
+    
     <div 
         class=ctrl-container
         class:line
