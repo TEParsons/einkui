@@ -56,28 +56,34 @@
 </script>
 
 {#snippet tab(parentProps)}
-    <Button 
-        label={label}
-        icon={icon}
-        onclick={evt => {
-            // select self
-            context.selection = id
-            // run on select function
-            onselect(evt, id)
-        }}
-        primary={context.selection !== id}
-        ghost={context.selection === id}
-        square
-        flush={parentProps.flush}
-        small={parentProps.small}
-        tight={parentProps.tight}
-        large={parentProps.large}
-        comfy={parentProps.comfy}
-        center={parentProps.center}
-        stretch={stretch}
-        disabled={parentProps.disabled}
-        {...props}
-    />
+    <div
+        class=button-container
+        style:flex-grow={stretch ? 1 : 0}
+        style:background-color="var(--einkui-color-{context.selection === id ? "base" : "primary"})"
+    >
+        <Button 
+            label={label}
+            icon={icon}
+            onclick={evt => {
+                // select self
+                context.selection = id
+                // run on select function
+                onselect(evt, id)
+            }}
+            primary={context.selection !== id}
+            ghost
+            square
+            flush={parentProps.flush}
+            small={parentProps.small}
+            tight={parentProps.tight}
+            large={parentProps.large}
+            comfy={parentProps.comfy}
+            center={parentProps.center}
+            stretch={stretch}
+            disabled={parentProps.disabled}
+            {...props}
+        />
+    </div>
 {/snippet}
 
 {#snippet page(parentProps)}
@@ -121,5 +127,10 @@
         flex: 1;
         min-height: 0;
         overflow-y: auto;
+    }
+
+    .button-container {
+        display: flex;
+        background-color: var(--einkui-color-text-on-primary)
     }
 </style>

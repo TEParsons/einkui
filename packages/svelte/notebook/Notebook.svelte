@@ -10,6 +10,7 @@
      * @property {boolean} tight Less padding on tab buttons
      * @property {boolean} large Larger icon on tab buttons
      * @property {boolean} comfy More padding on tab buttons
+     * @property {boolean} stretch Stretch to fill container
      * @property {boolean} center Center content within tab button
      * @property {boolean} disabled Disable tab navigation
      * @property {object<any>} props Other props are passed through to the underlying <div>
@@ -45,6 +46,7 @@
 >
     <div
         class=notebook-tabs
+        class:disabled
     >
         {#each Object.values(context.tabs) as tab}
             {@render tab({
@@ -73,6 +75,10 @@
     .notebook-tabs {
         display: flex;
         flex-direction: row;
+        background-color: var(--einkui-color-overlay);
+    }
+    .notebook-tabs.disabled {
+        background-color: var(--einkui-color-crust);
     }
     .stretch {
         flex-grow: 1;
