@@ -149,6 +149,7 @@
     }
     button {
         position: relative;
+        font-size: inherit;
         display: flex;
         flex-direction: row;
         align-items: center;
