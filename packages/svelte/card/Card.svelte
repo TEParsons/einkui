@@ -55,13 +55,13 @@
 >
     {#if header}
         <div class=card-header>
-            {@render header()}
+            {@render header?.()}
         </div>
     {/if}
     {@render children?.()}
     {#if footer}
         <div class=card-footer>
-            {@render footer()}
+            {@render footer?.()}
         </div>
     {/if}
 </div>
