@@ -133,6 +133,7 @@
             <Icon
                 src=▼
                 size=.5em
+                square
             />
             {#if menuShown}
                 {@render menu()}
