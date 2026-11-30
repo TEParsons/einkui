@@ -67,7 +67,6 @@
             <Text 
                 value={footer}
             />
-            {@render footer?.()}
         </div>
     {/if}
 </div>
