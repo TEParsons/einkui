@@ -1,5 +1,6 @@
 <script>
     import { translate } from "..";
+    import { Text } from "../text";
 
     /**
      * @import { Snippet } from 'svelte'
@@ -55,12 +56,17 @@
 >
     {#if header}
         <div class=card-header>
-            {@render header?.()}
+            <Text 
+                value={header}
+            />
         </div>
     {/if}
     {@render children?.()}
     {#if footer}
         <div class=card-footer>
+            <Text 
+                value={footer}
+            />
             {@render footer?.()}
         </div>
     {/if}
