@@ -128,6 +128,19 @@
         min-height: 0;
         overflow-y: auto;
     }
+    /** Spacing */
+    .notebook-page {
+        padding: 1em;
+    }
+    .notebook-page.flush {
+        padding: 0;
+    }
+    .notebook-page.tight {
+        padding: .5em;
+    }
+    .notebook-page.comfy {
+        padding: 2em;
+    }
 
     .button-container {
         display: flex;
