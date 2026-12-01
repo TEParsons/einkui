@@ -23,6 +23,7 @@
      * @property {boolean} primary Style this as a "primary" button
      * @property {boolean} stretch Allow this button to stretch within its layout
      * @property {boolean} center Center content within this button
+     * @property {boolean} force Forces this button to be shown ahead of others with the same action
      * @property {boolean} disabled Disable the button
      * @property {object<any>} props Other props are passed through to the underlying <Button>
      */
@@ -45,6 +46,7 @@
         primary=false,
         stretch=false,
         center=false,
+        force=false,
         disabled=$bindable(),
         ...props
     } = $props()
@@ -55,10 +57,12 @@
     // register this button with its dialog
     let dialog = getContext("einkui-dialog")
     onMount(() => {
-        dialog.buttons[action || id] = {
-            snippet: button,
-            onclick: _onclick,
-            disabled: disabled
+        if (!dialog.buttons[action || id] || force) {
+            dialog.buttons[action || id] = {
+                snippet: button,
+                onclick: _onclick,
+                disabled: disabled
+            }
         }
 
         return () => delete dialog.buttons[action]
