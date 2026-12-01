@@ -18,16 +18,18 @@
     } = $props()
 
     let paragraph = $derived(
-        typeof value === "string" && (forceParagraph || value.includes("\n") || value.includes("# "))
+        typeof value !== "string" || (forceParagraph || value.includes("\n") || value.includes("# "))
     )
 </script>
 
 <span
+    style:hyphens={paragraph ? "none" : "auto"}
+    style:line-height={paragraph ? "auto" : "1em"}
     {...props}
 >
     {#if typeof value === "function"}
         {@render value()}
-    {:else if paragraph}
+    {:else if typeof value === "string" && paragraph}
         {@html marked.parse(value)}
     {:else if typeof value === "string"}
         {@html marked.parseInline(value)}
@@ -38,7 +40,6 @@
 
 <style>
     span {
-        hyphens: auto;
-        line-height: 1em;
+        font-family: var(--einkui-font-main);
     }
 </style>
