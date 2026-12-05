@@ -1,6 +1,8 @@
 <script>
     import { Icon } from "../icon";
     import { Label } from "../label";
+    import { Text } from "../text";
+    import { Tooltip } from "../tooltip";
     import { translate } from "..";
 
     /**
@@ -10,6 +12,7 @@
      * @property {string|Snippet} [label] Label for this button, or a snippet to render in its place
      * @property {string|Snippet} [icon] Path to the icon for this button, or a snippet to render in its place
      * @property {Snippet} [menu] Snippet defining a menu - if defined, gives this button a dropdown arrow which opens the menu
+     * @property {string|Snippet} [tooltip] Explanatory content for this button, or a snippet to render in its place - if defined, creates an "info" button next to this
      * @property {(evt:PointerEvent) => undefined} onclick Function to call when this button is pressed
      * @property {boolean} confirmation Has to be clicked a second time to confirm
      * @property {boolean} flush No padding
@@ -31,6 +34,7 @@
         label:_label=undefined,
         icon=undefined,
         menu=undefined,
+        tooltip=undefined,
         onclick=(evt) => {},
         confirmation=false,
         flush=false,
@@ -140,6 +144,20 @@
             {/if}
         </button>
     {/if}
+    {#if tooltip}
+        <Tooltip
+            title={label}
+            flush={flush}
+            tight={tight}
+            comfy={comfy}
+            ghost={ghost}
+            square={square}
+        >
+            <Text 
+                value={tooltip}
+            />
+        </Tooltip>
+    {/if}
 </div>
 
 <style>
@@ -147,6 +165,7 @@
     .button-container {
         display: flex;
         flex-direction: row;
+        gap: .5em;
     }
     button {
         position: relative;
@@ -167,6 +186,7 @@
     button.has-dropdown {
         border-top-right-radius: 0;
         border-bottom-right-radius: 0;
+        margin-right: -.5em;
     }
     button.dropdown {
         border-top-left-radius: 0;
