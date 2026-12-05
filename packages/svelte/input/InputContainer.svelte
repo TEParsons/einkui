@@ -81,6 +81,9 @@
     .label-container:not(:has(*)) {
         display: none;
     }
+    .ctrl-container {
+        position: relative;
+    }
     .ctrl-container.line {
         border-bottom: 1px solid var(--einkui-color-overlay);
     }
