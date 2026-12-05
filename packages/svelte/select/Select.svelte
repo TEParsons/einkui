@@ -12,7 +12,7 @@
      * @import { Snippet } from 'svelte'
      * 
      * @typedef Props
-     * @property {boolean} selection Currently selected value from options
+     * @property {any} selection Currently selected value from options
      * @property {string|Snippet} label Label for this control, or snippet to render in its place
      * @property {string|Snippet} title Title for the dialog (will use label if not given)
      * @property {(evt:undefined) => undefined} onopen Function to call when the dialog opens
@@ -21,6 +21,7 @@
      * @property {boolean} tight Less padding on button, dialog and options array
      * @property {boolean} comfy More padding on button, dialog and options array
      * @property {boolean} horizontal Arrange options array horizontally rather than vertically
+     * @property {any => {}} [extra] Extra information to display below the options, snippet will receive the current (live) selection
      * @property {Snippet} children Child elements are rendered after options array in dialog
      * @property {object<any>} props Other props are passed through to the underlying <Details>
      */
@@ -36,6 +37,7 @@
         tight=false,
         comfy=false,
         horizontal=false,
+        extra=undefined,
         children,
         ...props
     } = $props()
@@ -102,6 +104,9 @@
                         {@render option.snippet?.()}
                     </ArrayItem>
                 {/each}
+                <ArrayItem>
+                    {@render extra?.(temp)}
+                </ArrayItem>
             </Array>
 
             {@render children?.()}
