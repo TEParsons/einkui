@@ -103,6 +103,7 @@
     dialog {
         padding: 0;
         background-color: var(--einkui-color-base);
+        color: var(--einkui-color-text-on-base);
         height: min-content;
         max-height: 90vh;
         width: 80vw;
