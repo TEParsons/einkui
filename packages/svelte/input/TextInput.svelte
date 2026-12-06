@@ -67,6 +67,7 @@
         outline: none;
         border-radius: 0;
         font-family: var(--einkui-font-main);
+        font-size: 1em;
         box-sizing: border-box;
         width: 100%;
     }
