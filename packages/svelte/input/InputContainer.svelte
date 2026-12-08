@@ -8,6 +8,7 @@
      * @typedef Props
      * @property {string|Snippet} [label] Label for this input, or a snippet to render in its place
      * @property {string|Snippet} [icon] Icon for this input, or a snippet to render in its place
+     * @property {boolean} stretch Stretch to fit container
      * @property {Snippet} ctrl The actual input control itself, will receive an id and props object
      * @property {boolean} line Draw a line under the control to mark it as an input
      * @property {Snippet} children Child elements are rendered to the right of the label
@@ -18,6 +19,7 @@
     let {
         label=undefined,
         icon=undefined,
+        stretch=false,
         ctrl=undefined,
         line=false,
         children=undefined,
@@ -65,6 +67,9 @@
         flex-direction: column;
         gap: .5em;
         align-items: stretch;
+    }
+    .container.stretch {
+        flex-grow: 1;
     }
     .label-left {
         display: flex;
