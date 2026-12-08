@@ -104,9 +104,11 @@
                         {@render option.snippet?.()}
                     </ArrayItem>
                 {/each}
-                <ArrayItem>
-                    {@render extra?.(temp)}
-                </ArrayItem>
+                {#if extra}
+                    <ArrayItem>
+                        {@render extra?.(temp)}
+                    </ArrayItem>
+                {/if}
             </Array>
 
             {@render children?.()}
