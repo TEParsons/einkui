@@ -15,6 +15,8 @@
      * @property {boolean} comfy More padding around
      * @property {boolean} stretch Allow this page's button to stretch within its layout
      * @property {boolean} initial Start off with this page selected, if no others are
+     * @property {boolean} disabled Prevent this page from being clickable
+     * @property {boolean} hidden Keep this page in the render order, but don't render it
      * @property {boolean} children Child elements are placed within the page
      * @property {object<any>} props Other props are passed through to this page's tab button
      */
@@ -29,6 +31,8 @@
         comfy=false,
         stretch=false,
         initial=false,
+        hidden=$bindable(),
+        disabled=$bindable(),
         children,
         ...props
     } = $props()
@@ -56,34 +60,36 @@
 </script>
 
 {#snippet tab(parentProps)}
-    <div
-        class=button-container
-        style:flex-grow={stretch ? 1 : 0}
-        style:background-color="var(--einkui-color-{context.selection === id ? "base" : "primary"})"
-    >
-        <Button 
-            label={label}
-            icon={icon}
-            onclick={evt => {
-                // select self
-                context.selection = id
-                // run on select function
-                onselect(evt, id)
-            }}
-            primary={context.selection !== id}
-            ghost
-            square
-            flush={parentProps.flush}
-            small={parentProps.small}
-            tight={parentProps.tight}
-            large={parentProps.large}
-            comfy={parentProps.comfy}
-            center={parentProps.center}
-            stretch={stretch}
-            disabled={parentProps.disabled}
-            {...props}
-        />
-    </div>
+    {#if !hidden}
+        <div
+            class=button-container
+            style:flex-grow={stretch ? 1 : 0}
+            style:background-color="var(--einkui-color-{context.selection === id ? "base" : "primary"})"
+        >
+            <Button 
+                label={label}
+                icon={icon}
+                onclick={evt => {
+                    // select self
+                    context.selection = id
+                    // run on select function
+                    onselect(evt, id)
+                }}
+                primary={context.selection !== id}
+                ghost
+                square
+                flush={parentProps.flush}
+                small={parentProps.small}
+                tight={parentProps.tight}
+                large={parentProps.large}
+                comfy={parentProps.comfy}
+                center={parentProps.center}
+                stretch={stretch}
+                disabled={parentProps.disabled || disabled}
+                {...props}
+            />
+        </div>
+    {/if}
 {/snippet}
 
 {#snippet page(parentProps)}
