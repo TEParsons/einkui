@@ -12,6 +12,7 @@
      * @property {string} value Value of the text control
      * @property {string} [placeholder] Placeholder value to show when the control is empty
      * @property {string|Snippet} label Label for this control, or snippet to render in its place
+     * @property {number} lines Number of lines; if greater than 1, will become a multiline control whose height is set according to this value
      * @property {(evt:PointerEvent) => undefined} onchange Function to call when value changes
      * @property {boolean} flush No padding
      * @property {boolean} tight Less padding
@@ -27,7 +28,7 @@
         value=$bindable(),
         placeholder=undefined,
         label=undefined,
-        title=undefined,
+        lines=1,
         onchange=(evt, value) => {},
         flush=false,
         tight=false,
@@ -50,19 +51,32 @@
     stretch
 >
     {#snippet ctrl(id, parentProps)}
-        <input 
-            bind:value={value}
-            placeholder={placeholder}
-            class:flush
-            class:tight
-            class:comfy
-            disabled={disabled}
-        />
+        {#if lines <= 1}
+            <input 
+                bind:value={value}
+                placeholder={placeholder}
+                class:flush
+                class:tight
+                class:comfy
+                disabled={disabled}
+            />
+        {:else}
+            <textarea 
+                bind:value={value}
+                style:height={`calc(${lines}em + ${flush ? 0 : comfy ? 1.6 : tight ? 0.6 : 1}em)`}
+                placeholder={placeholder}
+                class:flush
+                class:tight
+                class:comfy
+                disabled={disabled}
+            ></textarea>
+        {/if}
     {/snippet}
 </InputContainer>
 
 <style>
-    input {
+    input, 
+    textarea {
         border: none;
         outline: none;
         border-radius: 0;
@@ -70,19 +84,24 @@
         font-size: 1em;
         box-sizing: border-box;
         width: 100%;
+        line-height: 1em;
     }
 
     /* Padding */
-    input {
+    input, 
+    textarea {
         padding: .5em .7em;
     }
-    input.flush {
+    input, 
+    textarea.flush {
         padding: 0;
     }
-    input.tight {
+    input, 
+    textarea.tight {
         padding: .3em .4em;
     }
-    input.comfy {
+    input, 
+    textarea.comfy {
         padding: .8em 1.1em;
     }
 </style>
