@@ -62,12 +62,14 @@
     let confirming = $state.raw(false);
     // keep track of menu shown
     let menuShown = $state.raw(false);
+    // element handle for checking clicks
+    let element = $state.raw()
 </script>
-
 
 <div 
     class=button-container
     class:stretch
+    bind:this={element}
 >
     <button
         id={id}
@@ -159,6 +161,15 @@
         </Tooltip>
     {/if}
 </div>
+
+<svelte:window
+    onclick={evt => {
+        // cancel confirmation on click-off
+        if (element !== evt.target && !element.contains(evt.target)) {
+            confirming = false
+        }
+    }}
+/>
 
 <style>
     /* Core button styling */
