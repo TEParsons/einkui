@@ -86,6 +86,9 @@
         width: 100%;
         line-height: 1em;
     }
+    textarea {
+        resize: vertical;
+    }
 
     /* Padding */
     input, 
