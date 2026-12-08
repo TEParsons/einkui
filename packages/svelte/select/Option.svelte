@@ -9,7 +9,7 @@
      * @property {any} value Value to set selection to when this button is checked
      * @property {string|Snippet} [label] Label for this button, or a snippet to render in its place
      * @property {string|Snippet} [icon] Path to the icon for this button, or a snippet to render in its place
-     * @property {Snippet} [menu] Snippet defining a menu - if defined, gives this button a dropdown arrow which opens the menu
+     * @property {string|Snippet} [tooltip] Explanatory content for this option, or a snippet to render in its place - if defined, creates an "info" button next to this
      * @property {(evt:PointerEvent, checked:boolean, value:any) => undefined} ontoggle Function to call when this button is toggled
      * @property {boolean} placeholder Is this the placeholder option for when no others are selected?
      * @property {boolean} initial Start off with this button selected, if no others are
@@ -33,6 +33,7 @@
         value,
         label=undefined,
         icon=undefined,
+        tooltip=undefined,
         onselect=(evt, value) => undefined,
         placeholder=false,
         initial=false,
@@ -89,6 +90,7 @@
         value={value}
         label={label}
         icon={icon}
+        tooltip={tooltip}
         onselect={onselect}
         initial={initial}
         flush={flush}
