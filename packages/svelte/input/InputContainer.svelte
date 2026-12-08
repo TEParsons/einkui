@@ -32,7 +32,10 @@
 </script>
 
 
-<div class=container>
+<div 
+    class=container
+    class:stretch
+>
     <div class=label-container>
         {#if label || icon}
             <div class=label-left>
