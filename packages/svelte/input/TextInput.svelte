@@ -63,7 +63,7 @@
         {:else}
             <textarea 
                 bind:value={value}
-                style:height={`calc(${lines}em + ${flush ? 0 : comfy ? 1.6 : tight ? 0.6 : 1}em)`}
+                style:height={`calc(${lines * 1.3}em + ${flush ? 0 : comfy ? 1.6 : tight ? 0.6 : 1}em)`}
                 placeholder={placeholder}
                 class:flush
                 class:tight
@@ -84,7 +84,6 @@
         font-size: 1em;
         box-sizing: border-box;
         width: 100%;
-        line-height: 1em;
     }
     textarea {
         resize: vertical;
