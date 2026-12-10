@@ -108,10 +108,10 @@
     .array:not(.ghost):not(.edgeless).horizontal .array-item:nth-last-child(1 of .array-item) {
         border-right: 1px solid var(--einkui-color-mantle);
     }
-    .array:not(.ghost):not(.horizontal) .array-item:not(:nth-last-child(1 of .array-item)) {
+    .array:not(.ghost):not(.horizontal) > .array-item:not(:nth-last-child(1 of .array-item)) {
         border-bottom: 1px solid var(--einkui-color-mantle);
     }
-    .array:not(.ghost).horizontal .array-item:not(:nth-last-child(1 of .array-item)) {
+    .array:not(.ghost).horizontal > .array-item:not(:nth-last-child(1 of .array-item)) {
         border-left: 1px solid var(--einkui-color-mantle);
     }
 
