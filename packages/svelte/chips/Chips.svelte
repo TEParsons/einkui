@@ -1,6 +1,8 @@
 <script>
     import InputContainer from "../input/InputContainer.svelte";
-    import { Button } from "../button";
+    import { Array, ArrayItem } from "../array";
+    import { TextInput } from "../input";
+    import { Button, RadioButton } from "../button";
     import { Dialog, DialogButton } from "../dialog";
     import { translate } from "..";
 
@@ -8,9 +10,10 @@
      * @import { Snippet } from 'svelte'
      * 
      * @typedef Props
+     * @property {array} [options] Provide an array of options to limit the allowed cards
      * @property {string|Snippet} [label] Label for this input, or a snippet to render in its place
      * @property {string|Snippet} [icon] Icon for this input, or a snippet to render in its place
-     * @property {Snippet} ctrl The actual input control itself, will receive an id and props object
+     * @property {boolean} unique Only allow one of each item
      * @property {boolean} line Draw a line under the control to mark it as an input
      * @property {boolean} flush No padding between and within chips
      * @property {boolean} tight Less padding between and within chips
@@ -25,8 +28,10 @@
     /** @type {Props} */
     let {
         value=$bindable(),
+        options=undefined,
         label=undefined,
         icon=undefined,
+        unique=false,
         flush=false,
         tight=false,
         comfy=false,
@@ -34,7 +39,6 @@
         square=false,
         vertical=false,
         readonly=false,
-        ctrl=undefined,
         children=undefined,
         disabled=false,
         ...props
@@ -50,6 +54,12 @@
     });
     // operate within dialog on a temporary state which is applied on OK
     let temp = $state.raw("")
+    // keep items unique
+    $effect(() => {
+        if (unique) {
+            value.splice(0, value.length, ...new Set(value))
+        }
+    })
 </script>
 
 <InputContainer
@@ -105,9 +115,36 @@
     onopen={evt => temp = ""}
     bind:shown={show.addDlg}
 >
-    <input 
-        bind:value={temp}
-    />
+    {#if options}
+        <Array 
+            flush={flush}
+            tight={tight}
+            comfy={comfy}
+            ghost
+        >
+            {#each options as option}
+                <ArrayItem>
+                    <RadioButton 
+                        bind:selection={temp}
+                        value={option}
+                        label={option}
+                        flush={flush}
+                        tight={tight}
+                        comfy={comfy}
+                        ghost={ghost}
+                        square={square}
+                        stretch
+                        center
+                        disabled={unique && value?.includes(option)}
+                    />
+                </ArrayItem>
+            {/each}
+        </Array>
+    {:else}
+        <TextInput 
+            bind:value={temp}
+        />
+    {/if}
     {#snippet buttons()}
         <DialogButton 
             action=OK 
