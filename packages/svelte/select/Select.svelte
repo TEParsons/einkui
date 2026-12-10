@@ -17,6 +17,7 @@
      * @property {string|Snippet} title Title for the dialog (will use label if not given)
      * @property {(evt:undefined) => undefined} onopen Function to call when the dialog opens
      * @property {(evt:"OK"|"CANCEL"|"YES"|"NO") => undefined} onclose Function to call when the dialog closes
+     * @property {boolean} multiselect Allow multiple values to be selected
      * @property {boolean} flush No padding on button, dialog and options array
      * @property {boolean} tight Less padding on button, dialog and options array
      * @property {boolean} comfy More padding on button, dialog and options array
@@ -33,6 +34,7 @@
         title=undefined,
         onopen=(evt) => {},
         onclose=(evt) => {},
+        multiselect=false,
         flush=false,
         tight=false,
         comfy=false,
@@ -43,14 +45,15 @@
     } = $props()
 
     // operate on a temporary state which is applied on OK
-    let temp = $state.raw();
+    let temp = $state();
     // context to pass to Option elements
     let context = $state({
         getSelection: () => temp,
         setSelection: (value) => temp = value,
+        isMultiselect: () => multiselect,
         options: {}
     })
-    setContext("einkui-select", context);    
+    setContext("einkui-select", context);
 </script>
 
 <InputContainer 
@@ -83,7 +86,11 @@
 
             {#snippet label()}
                 <Label
-                    value={context.options[selection]?.label || context.placeholder?.label}
+                    value={(
+                        multiselect
+                        ? selection?.map(value => context.options[value]?.label).join(", ")
+                        : context.options[selection]?.label
+                    ) || context.placeholder?.label}
                 />
                 <div style:flex-grow=1></div>
                 <Icon

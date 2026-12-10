@@ -88,6 +88,7 @@
             context.setSelection
         }
         value={value}
+        multiselect={context.isMultiselect()}
         label={label}
         icon={icon}
         tooltip={tooltip}
